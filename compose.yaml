@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: meridian
+      POSTGRES_USER: meridian
+      POSTGRES_PASSWORD: ${MERIDIAN_DB_PASSWORD:?Set a local database password}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meridian -d meridian"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  app:
+    build: .
+    depends_on:
+      postgres: {condition: service_healthy}
+    ports: ["127.0.0.1:4180:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://meridian:${MERIDIAN_DB_PASSWORD}@postgres/meridian
+      MERIDIAN_BOOTSTRAP_TOKEN: ${MERIDIAN_BOOTSTRAP_TOKEN:?Set your one-time setup token}
+      MERIDIAN_INLINE_WORKER: "1"
+    volumes: [private:/var/lib/meridian]
+volumes:
+  pgdata: {}
+  private: {}

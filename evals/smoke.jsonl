@@ -1,0 +1,8 @@
+{"kind":"eligibility","job":{"posting":"Permanent full-time engineering role, remote from India.","country":"GB"},"expected":"Eligible"}
+{"kind":"eligibility","job":{"posting":"Permanent full-time engineering role, remote from India. Independent contractor only.","country":"GB"},"expected":"Excluded"}
+{"kind":"eligibility","job":{"posting":"We hire remotely around the world for the engineering team.","country":"Germany"},"expected":"Clarify"}
+{"kind":"eligibility","job":{"posting":"We hire permanent full-time employees in India.","country":"France"},"expected":"Clarify"}
+{"kind":"eligibility","job":{"posting":"Permanent full-time remote from India.","country":"IN"},"expected":"Excluded"}
+{"kind":"eligibility","job":{"posting":"Permanent full-time remote from India.","country":"Unknown"},"expected":"Clarify"}
+{"kind":"eligibility","job":{"posting":"Permanent full-time remote from India. Employer uses an Indian payroll partner.","country":"USA"},"expected":"Eligible"}
+{"kind":"retrieval","query":"Which project used FastAPI?","passages":[{"id":"p1","text":"Implemented a FastAPI service in Python."},{"id":"p2","text":"Illustrated conference posters."}],"gold_ids":["p1"]}

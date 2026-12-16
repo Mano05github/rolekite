@@ -1,0 +1,22 @@
+trigger:
+  - main
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.13'
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '22.x'
+  - script: python -m pip install -r server/requirements.txt
+    displayName: Install backend dependencies
+  - script: python -m unittest discover -s tests -v
+    displayName: Check isolated candidate and admin journeys
+  - script: npm ci && npm run build
+    workingDirectory: web
+    displayName: Build production client
+  - script: docker build --tag meridian:$(Build.BuildId) .
+    displayName: Package service and private worker entrypoints
+  - publish: web/dist
+    artifact: meridian-web

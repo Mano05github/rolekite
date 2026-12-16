@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "roles": {
+    "chat": [
+      "career-routing",
+      "cite-passage"
+    ],
+    "curation": [
+      "cv-claims",
+      "cite-passage"
+    ],
+    "research": [
+      "company-research",
+      "cite-passage",
+      "outreach-proof"
+    ],
+    "terms": [
+      "employment-terms",
+      "cite-passage",
+      "salary-normalization"
+    ],
+    "matching": [
+      "requirement-matching",
+      "cite-passage"
+    ],
+    "writing": [
+      "application-writing",
+      "cite-passage",
+      "outreach-proof"
+    ],
+    "verification": [
+      "evidence-verification",
+      "cite-passage"
+    ]
+  }
+}
